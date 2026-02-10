@@ -1,0 +1,86 @@
+.filter-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+ion-chip {
+  --background: #e236f1;
+  --color: #201e1e;
+}
+
+ion-chip[outline] {
+  --background: #f3f4f6;
+  --color: #111827;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  img {
+    width: 100%;
+    border-radius: 10px;
+  }
+
+  h4 {
+    font-size: 14px;
+    margin: 10px 0 5px;
+    color: #1f2937;
+  }
+
+  .price {
+    color: #e236f1;
+    font-weight: bold;
+    font-size: 12px;
+  }
+}
+
+
+.filter-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 16px;
+  scrollbar-width: none; 
+}
+
+.filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+ion-chip {
+  /* Fixes the "missing text" by forcing horizontal/vertical centering */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* Shape & Size */
+  --border-radius: 12px; /* Adjusted to match your image's rounded-square look */
+  min-width: 65px;
+  height: 40px;
+  margin: 0;
+  
+  /* Default ACTIVE state (Clicked) */
+  --background: #e236f1;
+  --color: #ffffff;
+  font-weight: 600;
+}
+
+/* Fix for INACTIVE state (Before Click) */
+ion-chip[outline] {
+  --background: #ffffff;
+  --color: #000000 !important; /* Forces text to be BLACK and visible */
+  border: 1px solid #d1d5db;
+  --border-color: #d1d5db;
+}
+
+/* Essential: Remove Ionic's internal label margins that push text off-center */
+ion-chip label {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block;
+}

@@ -1,0 +1,52 @@
+
+/* Remove the top border of the default Ionic bar for a cleaner look */
+ion-tab-bar {
+  --border: none;
+  box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.05);
+  height: 70px; /* Make it slightly taller */
+  --background: #ffffff;
+  padding-bottom: 10px; /* Adjust based on device safe area */
+}
+
+/* Style the Icons */
+ion-tab-button {
+  --color: #b0b0b0; /* Light gray for inactive */
+  --color-selected: #00aaff; /* Blue for active (matches image) */
+  background: white;
+}
+
+/* Hide the text labels (Home, Favor, etc.) */
+ion-tab-button ion-label {
+  display: none; 
+}
+
+/* STYLING THE FLOATING BUTTON */
+ion-fab {
+  margin-bottom: 25px; /* Push it up to overlap the bar */
+}
+
+.center-fab {
+  --background: #00aaff; /* Blue background */
+  --color: white;
+  --box-shadow: 0px 4px 10px rgba(0, 170, 255, 0.4);
+  
+  /* The "Cutout" Trick: 
+     We add a thick white border to the button. 
+     When it sits on top of the white tab bar, it looks like a curve. */
+  border: 6px solid #ffffff; 
+  border-radius: 50%;
+  width: 65px;
+  height: 65px;
+}
+
+/* Make the icon inside the FAB larger */
+.center-fab ion-icon {
+  font-size: 28px;
+}
+
+/* THE DUMMY BUTTON */
+/* This ensures there is an empty space in the middle of the bar */
+.dummy-tab {
+  pointer-events: none; /* Not clickable */
+  min-width: 60px; /* approximate width of the hole */
+}

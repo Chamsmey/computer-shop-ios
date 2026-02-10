@@ -1,0 +1,28 @@
+.profile-card {
+  background: #00aaff;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 20px;
+
+  ion-avatar {
+    margin: 0 auto 10px;
+    width: 80px;
+    height: 80px;
+  }
+
+  h2 {
+    margin: 6px 0 2px;
+  }
+
+  p {
+    font-size: 14px;
+    opacity: 0.9;
+  }
+}
+
+ion-item {
+  --border-radius: 12px;
+  margin-bottom: 8px;
+}

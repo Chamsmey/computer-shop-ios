@@ -1,0 +1,94 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="##">
+    <ion-buttons slot="start">
+      <div class="profile-thumb">
+        <img src="https://i.pravatar.cc/150?img=12" alt="profile" />
+      </div>
+    </ion-buttons>
+
+    <ion-title class="main-title ion-text-center">Gadget<span class="highlight">Pro</span></ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="search-outline" color="primary"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding-horizontal">
+
+  <div class="slideshow-wrapper">
+    <div class="slide-container">
+      <img [src]="slides[currentSlide]" class="slide-image" />
+
+      <div class="slide-content">
+        <h3>Collection of 2023</h3>
+      </div>
+    </div>
+
+    <div class="dots">
+      <span *ngFor="let s of slides; let idx = index"
+            class="dot"
+            [class.active]="idx === currentSlide"
+            (click)="goToSlide(idx)">
+      </span>
+    </div>
+  </div>
+
+  <div class="categories-wrapper">
+    <div class="category-item"
+         *ngFor="let category of categories"
+         [class.active]="category.active"
+         (click)="selectCategory(category.name)">
+      <div class="icon-box">
+        <ion-icon [name]="category.icon"></ion-icon>
+      </div>
+      <span>{{ category.name }}</span>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <h2>Popular {{ selectedCategory }}</h2>
+    <ion-button fill="clear" size="small" class="see-all">See all</ion-button>
+  </div>
+
+  <ion-grid class="ion-no-padding">
+    <ion-row>
+      <ion-col size="6" *ngFor="let product of products">
+        <div class="product-card" (click)="viewProduct(product)">
+          <div class="img-wrapper">
+            <img [src]="product.image" />
+          </div>
+
+          <div class="card-details">
+            <h4>{{ product.name }}</h4>
+            <p class="brand">Apple</p> <div class="price-row">
+              <span class="price">${{ product.price }}</span>
+              <div class="add-btn">
+                <ion-icon name="bag-handle-outline"></ion-icon>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <div class="section-header">
+    <h2>Best Selling</h2>
+    <ion-button fill="clear" size="small" class="see-all">See all</ion-button>
+  </div>
+
+  <div class="best-selling-item">
+    <img src="../../assets/mages/bestselling.jpg" alt="" /> <div class="info">
+      <h4>MacBook Air M1 Chip</h4>
+      <div class="rating">⭐⭐⭐⭐⭐</div>
+      <span class="price">$999.00</span>
+    </div>
+    <div class="action">
+      <ion-button size="small" shape="round">Order</ion-button>
+    </div>
+  </div>
+
+  <div class="spacer" style="height: 80px;"></div> </ion-content>

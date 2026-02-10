@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Explore</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Search Bar -->
+  <ion-searchbar
+    placeholder="Search products"
+    animated="true">
+  </ion-searchbar>
+
+  <!-- Filter Chips -->
+  <div class="filter-row" >
+    <ion-chip
+      style="color: black;"
+      *ngFor="let filter of filters"
+      [outline]="!filter.active"
+      (click)="selectFilter(filter)">
+      {{ filter.name }}
+    </ion-chip>
+  </div>
+
+  <!-- Products Grid -->
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" *ngFor="let product of products">
+        <div class="product-card">
+          <img [src]="product.image" />
+
+          <h4>{{ product.name }}</h4>
+
+          <div class="price">
+            <span>${{ product.price }}</span>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

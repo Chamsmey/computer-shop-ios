@@ -1,0 +1,7 @@
+{
+  "name": "Practice-05",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

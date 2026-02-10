@@ -1,0 +1,125 @@
+/* VARIABLES */
+:host {
+  --primary-blue: #00aaff;
+  --bg-color: #f4f6f8;
+  --text-main: #111827;
+  --text-sub: #6b7280;
+}
+
+ion-content {
+  --background: var(--bg-color);
+}
+
+.page-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text-main);
+}
+
+.notification-wrapper {
+  padding: 10px 16px;
+}
+
+/* Group Header (Today/Yesterday) */
+.group-header {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #9ca3af;
+  margin: 20px 0 10px 4px;
+}
+
+/* CARD DESIGN */
+.notify-card {
+  background: white;
+  padding: 16px;
+  border-radius: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 
+              0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s;
+
+  /* If unread, add a very subtle blue tint and border */
+  &.unread {
+    background: #fdfdfd; 
+    border-left: 4px solid var(--primary-blue); /* Left accent bar */
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* 1. ICON BADGE STYLES */
+.icon-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-right: 16px;
+
+  /* Dynamic Colors based on JSON 'color' property */
+  &.success { background: #dcfce7; color: #16a34a; } /* Green */
+  &.primary { background: #e0f2fe; color: #0284c7; } /* Blue */
+  &.warning { background: #fef9c3; color: #ca8a04; } /* Yellow */
+  &.tertiary{ background: #f3e8ff; color: #9333ea; } /* Purple */
+  &.medium  { background: #f3f4f6; color: #4b5563; } /* Gray */
+}
+
+/* 2. TEXT CONTENT */
+.content {
+  flex: 1;
+
+  .header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+
+    h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .timestamp {
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+  }
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.5;
+    
+    /* Truncate text if too long */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* 3. RED DOT INDICATOR */
+.dot {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  background: var(--primary-blue);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px white; /* small border around dot */
+}

@@ -1,0 +1,41 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="white">
+    <ion-title class="page-title">Notifications</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="medium">
+        <ion-icon name="checkmark-done-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light">
+  <div class="notification-wrapper">
+    
+    <div *ngFor="let group of notifications" class="group-section">
+      <h6 class="group-header">{{ group.title }}</h6>
+
+      <div class="list-container">
+        <div *ngFor="let item of group.items" 
+             class="notify-card" 
+             [class.unread]="!item.read">
+          
+          <div class="icon-badge" [ngClass]="item.color">
+            <ion-icon [name]="item.icon"></ion-icon>
+          </div>
+
+          <div class="content">
+            <div class="header-row">
+              <h4>{{ item.title }}</h4>
+              <span class="timestamp">{{ item.time }}</span>
+            </div>
+            <p>{{ item.desc }}</p>
+          </div>
+
+          <div class="dot" *ngIf="!item.read"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

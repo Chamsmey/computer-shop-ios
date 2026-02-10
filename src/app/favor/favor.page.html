@@ -1,0 +1,66 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="white">
+    <ion-title class="page-title">Wishlist <span class="count">({{ bookmarks.length }})</span></ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light">
+
+  <div class="empty-state" *ngIf="bookmarks.length === 0">
+    <div class="empty-img">
+      <ion-icon name="heart-dislike-outline"></ion-icon>
+    </div>
+    <h2>Your wishlist is empty</h2>
+    <p>Explore our latest collections and save your favorites.</p>
+    <ion-button mode="ios" fill="outline" color="dark" class="action-btn">Start Exploring</ion-button>
+  </div>
+
+  <div class="list-wrapper" *ngIf="bookmarks.length > 0">
+
+    <div *ngFor="let item of bookmarks" class="item-card" [class.disabled]="!item.stock">
+
+      <div class="image-container">
+        <img [src]="item.image" alt="product">
+        <span class="sale-tag" *ngIf="item.discountPrice">SALE</span>
+        <div class="oos-overlay" *ngIf="!item.stock">Out of Stock</div>
+      </div>
+
+      <div class="details-container">
+
+        <div class="header-row">
+          <span class="brand">{{ item.category }}</span>
+          <ion-button fill="clear" color="medium" size="small" class="delete-btn" (click)="remove(item)">
+            <ion-icon name="close-outline"></ion-icon>
+          </ion-button>
+        </div>
+
+        <h3 class="product-name">{{ item.name }}</h3>
+        <p class="variant-text">{{ item.variant }}</p>
+
+        <div class="price-row">
+          <ng-container *ngIf="item.discountPrice; else regularPrice">
+            <span class="current-price text-danger">${{ item.discountPrice }}</span>
+            <span class="old-price">${{ item.price }}</span>
+          </ng-container>
+          <ng-template #regularPrice>
+            <span class="current-price">${{ item.price }}</span>
+          </ng-template>
+        </div>
+
+        <div class="action-row">
+          <ion-button
+            expand="block"
+            shape="round"
+            [color]="item.stock ? 'dark' : 'medium'"
+            class="add-btn"
+            [disabled]="!item.stock"
+            (click)="moveToCart(item)">
+            {{ item.stock ? 'Add to Cart' : 'Unavailable' }}
+          </ion-button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</ion-content>

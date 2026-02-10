@@ -1,0 +1,65 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar >
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title  class="main-title ion-text-center">Shopping Cart</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="clearCart()" color="danger" *ngIf="cartItems.length > 0">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div *ngIf="cartItems.length === 0" class="empty-cart">
+    <ion-icon name="bag-handle-outline" size="large" color="medium"></ion-icon>
+    <h3>Your cart is empty</h3>
+    <p>Add some products to get started!</p>
+    <ion-button routerLink="/tabs/home" expand="block" color="primary">
+      Continue Shopping
+    </ion-button>
+  </div>
+
+  <div *ngIf="cartItems.length > 0">
+    <ion-list>
+      <ion-item *ngFor="let item of cartItems" lines="none">
+        <ion-card class="cart-item-card">
+          <ion-card-content>
+            <div class="cart-item">
+              <img [src]="item.product.image" alt="{{ item.product.name }}" class="cart-item-image" />
+              <div class="cart-item-details">
+                <h4>{{ item.product.name }}</h4>
+                <p class="brand">Apple</p>
+                <p class="price">${{ item.product.price }}</p>
+                
+              </div>
+              <div>
+
+                <div class="quantity-controls">
+                  <ion-button fill="outline" size="small" (click)="updateQuantity(item.product.name, item.quantity - 1)">-</ion-button>
+                  <span class="quantity">{{ item.quantity }}</span>
+                  <ion-button fill="outline" size="small" (click)="updateQuantity(item.product.name, item.quantity + 1)">+</ion-button>
+                </div>
+              </div>
+              <!-- <ion-button fill="clear" color="danger" (click)="removeItem(item.product.name)">
+                <ion-icon name="trash-outline"></ion-icon>
+              </ion-button> -->
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-item>
+    </ion-list>
+
+    <div class="cart-summary">
+      <div class="total">
+        <span>Total: ${{ totalPrice.toFixed(2) }}</span>
+      </div>
+      <ion-button expand="block" color="primary" size="large">
+        <ion-icon name="card-outline" slot="start"></ion-icon>
+        Checkout
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

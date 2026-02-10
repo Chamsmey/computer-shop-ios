@@ -1,0 +1,73 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="white">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title class="main-title ion-text-center">Product Detail</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon name="heart-outline" color="dark"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="product-detail" *ngIf="product">
+    <div class="product-image">
+      <img [src]="product.image" alt="{{ product.name }}" />
+    </div>
+
+    <div class="product-info">
+      <h2>{{ product.name }}</h2>
+      <p class="brand">Apple</p>
+      <div class="rating">
+        <ion-icon name="star" color="warning"></ion-icon>
+        <ion-icon name="star" color="warning"></ion-icon>
+        <ion-icon name="star" color="warning"></ion-icon>
+        <ion-icon name="star" color="warning"></ion-icon>
+        <ion-icon name="star-half" color="warning"></ion-icon>
+        <span>(4.5)</span>
+      </div>
+      <div class="price-section">
+        <span class="current-price">${{ product.price }}</span>
+        <span class="old-price">${{ product.oldPrice }}</span>
+        <span class="discount">50% off</span>
+      </div>
+
+      <div class="description">
+        <h3>Description</h3>
+        <p>This is a high-quality product from Apple. It features the latest technology and design, ensuring you get the best performance and style.</p>
+      </div>
+
+      <div class="size-selection">
+        <h3>Size</h3>
+        <div class="sizes">
+          <button class="size-btn active">S</button>
+          <button class="size-btn">M</button>
+          <button class="size-btn">L</button>
+          <button class="size-btn">XL</button>
+        </div>
+      </div>
+
+      <div class="quantity">
+        <h3>Quantity</h3>
+        <div class="qty-controls">
+          <ion-button fill="outline" size="small" (click)="decreaseQuantity()">-</ion-button>
+          <span>{{ quantity }}</span>
+          <ion-button fill="outline" size="small" (click)="increaseQuantity()">+</ion-button>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <ion-button expand="block" color="primary" size="large" (click)="addToCart()">
+        <ion-icon name="bag-handle" slot="start"></ion-icon>
+        Add to Cart
+      </ion-button>
+      <ion-button expand="block" fill="outline" color="primary" size="large">
+        Buy Now
+      </ion-button>
+    </div>
+  </div>
+</ion-content>
